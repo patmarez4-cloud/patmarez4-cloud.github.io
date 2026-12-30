@@ -334,11 +334,12 @@ const screens = {
   pay: k => `${top}<div class="bd"><h5>Checkout</h5><p class="tot"><span>${k.opts[pick][0]}</span><span>${usd(price() * k.opts[pick][1])}</span></p><p class="tot"><span>Total</span><span>${usd(price() * k.opts[pick][1])}</span></p><p class="sm low">Sample checkout. No card needed.</p><button data-go="done">Pay ${usd(price() * k.opts[pick][1])}</button></div>`,
   done: k => `${top}<div class="bd"><h5>${k.done}</h5><p>${k.opts[pick][0]}, ${usd(price() * k.opts[pick][1])}.</p><p>${full() ? 'Your confirmation and a welcome email are on the way.' : 'Your confirmation is on the way.'}</p><button class="low" data-go="ad">Send Another Customer</button></div>`
 };
+const quiet = { ad: 'Quiet so far. Tap "See It" on the phone and be your own first customer.', home: 'Somebody just opened your site.', pick: 'Somebody is choosing right now.', pay: 'Somebody is at checkout.' };
 const owner = k => {
   const total = sales.reduce((a, s) => a + s.sum, 0);
   return `<h5 data-n></h5><div class="nums"><span><b>${sales.length}</b>${k.many}</span><span><b>${usd(total)}</b>Sales</span>${full() ? `<span><b>${visits}</b>From your launch video</span>` : ''}</div>` +
     (sales.length ? `<ul>${sales.slice(0, 4).map(s => `<li><span>New ${k.one}: ${s.what}</span><span>${usd(s.sum)}</span><small>${full() ? 'Came from your launch video. Welcome email sent.' : 'Paid. Confirmation sent.'}</small></li>`).join('')}</ul>`
-      : `<p class="none">${{ ad: 'Quiet so far. Tap "See It" on the phone and be your own first customer.', home: 'Somebody just opened your site.', pick: 'Somebody is choosing right now.', pay: 'Somebody is at checkout.' }[step] || 'Quiet so far.'}</p>`) +
+      : `<p class="none">${quiet[step] || 'Quiet so far.'}</p>`) +
     `<p class="tip">${full() ? 'With Full you also see what brought each person in, so we push what works.' : 'Every sale shows up here, and you can check it from your own phone.'}</p>`;
 };
 const fill = () => {
