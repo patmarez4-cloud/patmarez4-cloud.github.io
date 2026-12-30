@@ -65,3 +65,5 @@ main.old form{max-width:560px;margin-top:20px}main.old form label{display:block;
 @media(max-width:760px){.rest li{grid-template-columns:minmax(0,1fr);gap:4px}}
 main.old .rest{margin-top:20px}
 .plist{border-top:3px solid var(--dark);margin-bottom:26px}.plist li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}.plist h4{font-size:23px}.plist b{font:700 27px/1 var(--head)}
+
+.msgpat{position:fixed;right:16px;bottom:16px;z-index:99;background:#0a7a42;color:#fff;font:700 17px Barlow,Arial,sans-serif;padding:14px 20px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.35);text-decoration:none}.msgpat:hover{background:#096636}
