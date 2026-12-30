@@ -1,6 +1,21 @@
 title: Marez Multi Media
-description: You bring the experience, I bring the build. Websites and apps built from your idea, plus website and lead leak checkups. Mesa, Arizona.
+description: Websites and apps built from your idea, from $750 with $200 to start. Mesa, Arizona.
 url: https://marezmultimedia.com
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+defaults:
+  - scope: {path: ""}
+    values: {image: /img/share.png}
+  - scope: {path: "google6f412852c3fbf404.html"}
+    values: {sitemap: false}
+  - scope: {path: "missed-calls-thanks.html"}
+    values: {sitemap: false}
+  - scope: {path: "preview"}
+    values: {sitemap: false}
+  - scope: {path: "shop"}
+    values: {sitemap: false}
+  - scope: {path: "mini"}
+    values: {sitemap: false}
+  - scope: {path: "referral"}
+    values: {sitemap: false}

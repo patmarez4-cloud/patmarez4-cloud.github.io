@@ -1,0 +1,49 @@
+---
+title: "Other Things I Do"
+description: "Resumes, 3D prints, retro game discs, website checkups and more from Marez Multi Media in Mesa, Arizona."
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="top"><div class="in bar">
+  <a class="brand" href="/"><svg viewBox="0 0 336 182" aria-hidden="true"><path fill="#17181a" d="M0 0l74 73 74-73v181h-34V86l-40 39-40-39v95H0z"/><path fill="#17181a" d="M187 0l74 73 74-73v181h-34V86l-40 39-40-39v95h-34z"/><path fill="#f0f1f1" d="M93 0h148v182H93z"/><path fill="#17181a" d="M93 54v53l-19 18V73zM241 54v53l19 18V73z"/><path fill="#00b8a9" d="M93 0l74 73 74-73v181h-34V86l-40 39-40-39v95H93z"/></svg><span>Marez<br>Multi Media</span></a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="/#demo">Try Your Idea</a><a href="/#do">What I Do</a><a href="/#get">Prices</a><a href="/other.html">Other Things I Do</a></nav>
+</div></header>
+<div class="hero"><h1>Other Things I Do</h1><p>It's called Multi Media for a reason. Websites and apps are the main thing. This is the rest of it.</p></div>
+<main class="old">
+
+<ul class="rest">
+    <li><h3>Resumes</h3><p>A free resume built from your answers, as Word and PDF. I can also apply to jobs for you.</p><p class="c">Free<small>Paid versions $25 to $60. Applications from $20.</small></p><div><a href="/free-ats-resume-builder.html">Start a Free Resume</a><a href="/career-launch.html">See Career Launch</a></div></li>
+    <li><h3>3D Prints</h3><p>Custom replacement parts and prints, made in Mesa. Send me a photo or the measurements.</p><p class="c">From $21.99<small>Priced per part</small></p><div><a href="/prints/">See the Prints</a></div></li>
+    <li><h3>Game Discs</h3><p>Retro game discs from my eBay shop, PlayStation 2 and more.</p><p class="c">Priced per disc</p><div><a href="https://www.ebay.com/usr/frvh7785">Shop on eBay</a></div></li>
+    <li><h3>Website Checkup</h3><p>Full site and Google presence audit, with a written report and screenshots.</p><p class="c">$99<small>First 10 customers $49</small></p><div><a href="/website-checkup.html">See the Checkup</a><a href="/free-mini-website-checkup.html">Free Mini Version</a></div></li>
+    <li><h3>Lead Leak Checkup</h3><p>Missed calls, slow replies and follow-up gaps. If the report doesn't show 2 or more real leaks, it's free.</p><p class="c">$297<small>Lite $199</small></p><div><a href="/lead-leak-checkup.html">Find My Leaks</a></div></li>
+    <li><h3>Become a Promoter</h3><p>Send people to my resume service and earn on what they pay for it. Resumes only.</p><p class="c">You earn 10%</p><div><a href="/promoter.html">How It Works</a></div></li>
+  </ul>
+</main>
+<footer class="foot"><div class="in">
+  <div><h2>Talk to Me</h2><p>Call or text (480) 389-6993, or email patmarez4@gmail.com. I'm in Mesa, Arizona.</p><a class="cta" href="tel:+14803896993">Call (480) 389-6993</a></div>
+  <div><h3>On This Site</h3><ul><li><a href="/#idea">Tell Me Your Idea</a></li><li><a href="/#get">Prices</a></li><li><a href="/other.html">Other Things I Do</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+  <div><h3>Elsewhere</h3><ul><li><a href="https://www.youtube.com/@MarezMultiMedia">YouTube</a></li><li><a href="https://nextdoor.com/page/marez-multi-media-mesa-az/">Nextdoor</a></li></ul></div>
+</div></footer>
+<script>
+{
+const nav = document.getElementById('nav'), menu = document.getElementById('menu');
+const show = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+menu.onclick = () => show(!nav.classList.contains('open'));
+nav.onclick = e => { if (e.target.closest('a')) show(false); };
+}
+</script>
+</body>
+</html>
