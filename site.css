@@ -56,7 +56,7 @@ main.old>p.sub:last-of-type{margin-top:16px}
 main.old>p+p{margin-top:12px}main.old>h2+p,main.old>h1+p{margin-top:12px}
 main.old a:not(.cta){font-weight:600}
 .lost{padding:70px 0 90px}.lost h1{font-size:clamp(48px,7vw,84px)}.lost p{font-size:20px;margin:16px 0 28px}
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:24px}.pics figure{margin:0}.pics img{object-position:50% 25%;display:block;width:100%;height:380px;object-fit:cover;border-radius:4px}.pics figcaption{margin-top:10px;color:var(--mut);font-size:16px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:24px}.pics figure{margin:0}.pics img{display:block;width:100%;height:380px;object-fit:contain;background:#111;border-radius:4px}.pics figcaption{margin-top:10px;color:var(--mut);font-size:16px}
 @media(max-width:760px){.pics{grid-template-columns:1fr;gap:22px}.pics img{height:280px}}
 main.old form{max-width:560px;margin-top:20px}main.old form label{display:block;font-weight:600;margin:14px 0 5px}main.old form input{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #85898c;border-radius:4px;padding:10px 13px;min-height:50px}main.old form p{margin-top:18px}.hp{position:absolute!important;left:-9999px}.note .price{margin:8px 0}
 .rest{margin-top:34px;border-top:3px solid var(--dark)}
