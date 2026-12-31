@@ -27,7 +27,7 @@ textarea{display:block;min-height:80px;resize:vertical}
 label{display:block;font-weight:600;margin-bottom:5px}
 
 .s{--b:#2f6b3a}
-.from{font-weight:600}.first .from{color:var(--ink);margin-top:0;margin-bottom:22px}.now{display:flex;gap:34px;margin:-6px 0 12px;font-size:17px;font-weight:600}.now b{display:block;font:700 clamp(38px,4vw,50px)/1 var(--head)}
+.first p.more{margin:24px 0 0}.from{font-weight:600}.first .from{color:var(--ink);margin-top:0;margin-bottom:22px}.now{display:flex;gap:34px;margin:-6px 0 12px;font-size:17px;font-weight:600}.now b{display:block;font:700 clamp(38px,4vw,50px)/1 var(--head)}
 .shot{position:relative;margin:0}.shot>a{display:block;position:relative;padding:0 0 44px}.shot img{display:block;height:auto}
 .shot .c{width:94%;border:1px solid #111;border-radius:6px}.shot .f{position:absolute;right:0;bottom:0;width:31%;border:6px solid #111;border-radius:22px}
 .shot figcaption{margin-top:16px;font-size:16px;color:var(--mut)}.shot figcaption a{font-weight:600;white-space:nowrap}
@@ -90,7 +90,7 @@ dt{font:700 25px/1.1 var(--head)}dd{margin:0;max-width:36em}.sum{margin-top:20px
 
 
 .ask{background:var(--dark);color:#fff}.ask .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
-.ask .bigp{font-size:23px;line-height:1.4;margin-top:18px;max-width:20em}.ask .how a{color:#fff}.gbox{max-width:640px;background:#fff;border-radius:6px;overflow:hidden}#gform{display:block;width:100%;height:1150px;border:0;color:#17181a}.ask .how{color:var(--soft);margin-top:16px;max-width:26em}
+.ask .bigp{font-size:23px;line-height:1.4;margin-top:18px;max-width:20em}.ask .how a{color:#fff}.gbox{max-width:640px;background:#fff;border-radius:6px;overflow:hidden}#gform{display:block;width:100%;height:1340px;border:0;color:#17181a}.ask .how{color:var(--soft);margin-top:16px;max-width:26em}
 form,.done{background:#fff;color:var(--ink);border-radius:6px;padding:30px}
 form input,form textarea{margin-bottom:18px}form .cta{width:100%}label small{font-weight:400;font-size:16px;color:var(--mut)}
 .err{color:#a3231a;font-weight:600;margin-bottom:12px}.err:empty{display:none}
@@ -111,7 +111,7 @@ form input,form textarea{margin-bottom:18px}form .cta{width:100%}label small{fon
 @media(max-width:480px){.what{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.tbl,.tbl tbody,.tbl thead{display:block}.tbl tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}.tbl thead tr{border-bottom:3px solid var(--dark);padding-top:0}.tbl thead td{display:none}.tbl th,.tbl td,.tbl tbody th,.tbl thead th{width:auto;padding:0;border:0}.tbl tbody th{grid-column:1/-1;font-size:17px}.seg span{text-align:center;line-height:1.2}}
 @media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}.three img{height:auto;max-height:300px}.now{gap:0;justify-content:space-between}.go .cta{width:100%}}
-@media(max-width:760px){#gform{height:1320px}}
+@media(max-width:760px){#gform{height:1480px}}
 </style>
 </head>
 <body>
@@ -124,10 +124,10 @@ form input,form textarea{margin-bottom:18px}form .cta{width:100%}label small{fon
   <div>
     <h1><span>You Bring the Experience,</span> <span>I Bring the Build.</span></h1>
     <p>You know your field and what's broken in it. I build the website or app that fixes it, then launch it and help promote it.</p>
-    <p><strong>Got a problem?</strong> Logistics, workflows, anything in your business — give me a chance to solve it. You don't need a whole new idea or website first.</p>
     <ul class="now" aria-label="Prices"><li><b>$750</b>Basic</li><li><b>$1,300</b>Full</li><li><b>$200</b>to start</li></ul>
     <p class="from">Or go 50-50 with no setup fee, or buy it outright for $1,500 / $2,600.</p>
     <div class="row"><a class="cta" href="#idea">Tell Me Your Idea</a><a class="cta ghost" href="#demo">Try It with Your Idea</a></div>
+    <p class="more"><strong>Got a problem?</strong> Logistics, workflows, anything in your business — give me a chance to solve it. You don't need a whole new idea or website first.</p>
   </div>
   <figure class="shot">
     <a href="https://longrun.marezmultimedia.com/" target="_blank" rel="noopener">
@@ -373,6 +373,10 @@ $('ph').addEventListener('click', e => {
 $('demo').addEventListener('input', draw); addEventListener('pageshow', () => draw()); draw();
 
 // Google's thank-you message shows at the top of the frame, so bring it into view
+// Keep the Message Pat button out of the way of the prices and the form
+const busy = new Set();
+const watch = new IntersectionObserver(es => { for (const e of es) busy[e.isIntersecting ? 'add' : 'delete'](e.target); document.querySelector('.msgpat').classList.toggle('away', busy.size > 0); });
+document.querySelectorAll('.now, .first .from, .first .row, .tbl, .gbox').forEach(el => watch.observe(el));
 $('gform').addEventListener('load', () => { if (document.activeElement === $('gform')) $('gform').scrollIntoView({ block: 'start' }); });
 }
 </script>

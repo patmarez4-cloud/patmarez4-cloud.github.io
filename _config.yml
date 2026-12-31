@@ -19,3 +19,5 @@ defaults:
     values: {sitemap: false}
   - scope: {path: "referral"}
     values: {sitemap: false}
+  - scope: {path: "promoter.html"}
+    values: {sitemap: false}
